@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ne.AI</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Ne<span class="dot">.</span>AI</div>
+      <div class="tag">Emocinių ribų treniruoklis jaunimui</div>
+    </div>
+
+    <nav class="nav">
+      <a href="#/dashboard" id="navDashboard" class="navlink">Profilis</a>
+      <a href="#/progress" id="navProgress" class="navlink">Progresas</a>
+      <button class="btn ghost" id="logoutBtn" style="display:none;">Atsijungti</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN / REGISTER -->
+    <section id="pageLogin" class="page">
+      <div class="card wide">
+        <h1>Prisijungimas</h1>
+        <p class="muted">Prisijunk, kad galėtum matyti progresą.</p>
+
+        <div class="grid2">
+          <div>
+            <label>Email</label>
+            <input id="email" type="email" placeholder="pvz. vardas@email.com" />
+          </div>
+          <div>
+            <label>Slaptažodis</label>
+            <input id="password" type="password" placeholder="••••••••" />
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="loginBtn">Prisijungti</button>
+          <button class="btn secondary" id="registerBtn">Registruotis</button>
+        </div>
+
+        <div id="authMsg" class="msg"></div>
+
+        <div class="divider"></div>
+        <p class="small muted">
+          MVP pastaba: kol kas tai demo. Vėliau planuojami planai: Freemium / Premium / mokyklų licencijos.
+        </p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="pageDashboard" class="page" style="display:none;">
+      <div class="layout">
+        <div class="card">
+          <h2>Aprašyk situaciją</h2>
+          <p class="muted">Pvz.: „Mokytojas prašo imti papildomą darbą, nors jau pervargau“.</p>
+
+          <label>Situacija</label>
+          <textarea id="situation" rows="5" placeholder="Aprašyk situaciją..."></textarea>
+
+          <div class="row">
+            <select id="category" class="select">
+              <option value="akademine">Akademinis spaudimas</option>
+              <option value="draugai">Draugų spaudimas</option>
+              <option value="seima">Šeimos lūkesčiai</option>
+              <option value="darbas">Darbo spaudimas</option>
+              <option value="kita">Kita</option>
+            </select>
+
+            <button class="btn" id="generateBtn">Generuoti atsakymus</button>
+          </div>
+
+          <div id="genMsg" class="msg"></div>
+        </div>
+
+        <div class="card">
+          <h2>Tavo rodikliai</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="statLabel">Boundary score</div>
+              <div class="statValue" id="boundaryScore">0</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">Streak (dienomis)</div>
+              <div class="statValue" id="streak">0</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">Iš viso situacijų</div>
+              <div class="statValue" id="totalSituations">0</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <p class="muted small">
+            Progresas skaičiuojamas paprastai (MVP): +10 taškų už kiekvieną situaciją.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>AI atsakymai</h2>
+        <div class="grid3" id="responsesGrid"></div>
+
+        <div class="divider"></div>
+
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <!-- PROGRESS -->
+<section id="pageProgress" class="page" style="display:none;">
+  <div class="card wide">
+    <h1>Progresas</h1>
+    <p class="muted">Tavo emocinių ribų stiprėjimo santrauka.</p>
+
+    <div class="grid2">
+      <div class="card inner">
+        <h3>Paskutinės 5 situacijos</h3>
+        <div id="recentList" class="list"></div>
+      </div>
+
+      <div class="card inner">
+        <h3>Santrauka</h3>
+        <div class="stats">
+          <div class="stat">
+            <div class="statLabel">Boundary score</div>
+            <div class="statValue" id="p_boundaryScore">0</div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Streak</div>
+            <div class="statValue" id="p_streak">0</div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Situacijų sk.</div>
+            <div class="statValue" id="p_total">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="progressMsg" class="msg"></div>
+  </div>
+</section>
+
+
